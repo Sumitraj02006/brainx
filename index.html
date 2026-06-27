@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyber">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainX | Modern Cognitive Training Platform</title>
+    <meta name="description" content="Train your brain, improve your memory, reaction time, and math skills with BrainX cognitive games.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div id="app-shell">
+        <header class="main-header glass-card">
+            <div class="header-left">
+                <div class="logo-container" id="nav-hero-logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2a9 9 0 0 1 9 9c0 3.73-2.28 6.93-5.5 8.29V21a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-1.71C5.28 17.93 3 14.73 3 11a9 9 0 0 1 9-9z"/>
+                            <path d="M9 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/>
+                            <path d="M15 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/>
+                            <path d="M9.5 15a3.5 3.5 0 0 0 5 0"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Brain<span class="highlight">X</span></span>
+                </div>
+            </div>
+
+            <nav class="nav-links">
+                <button class="nav-btn active" data-target="hero-screen" id="nav-home">Home</button>
+                <button class="nav-btn" data-target="dashboard-screen" id="nav-dash">Dashboard</button>
+                <button class="nav-btn" data-target="games-screen" id="nav-games">Games</button>
+                <button class="nav-btn" data-target="stats-screen" id="nav-stats">Stats</button>
+                <button class="nav-btn" data-target="leaderboard-screen" id="nav-leaderboard">Ranks</button>
+                <button class="nav-btn" data-target="achievements-screen" id="nav-achievements">Badges</button>
+            </nav>
+
+            <div class="header-right">
+                <div class="user-quick-stats glass-panel">
+                    <div class="stat-pill" title="Current Level">
+                        <span class="pill-label">LVL</span>
+                        <span class="pill-val" id="head-level">1</span>
+                    </div>
+                    <div class="stat-pill" title="Total Coins">
+                        <span class="pill-icon">COINS</span>
+                        <span class="pill-val" id="head-coins">0</span>
+                    </div>
+                    <div class="stat-pill" title="Daily Streak">
+                        <span class="pill-icon">STREAK</span>
+                        <span class="pill-val" id="head-streak">0</span>
+                    </div>
+                </div>
+
+                <button class="icon-btn" id="btn-sound-toggle" title="Toggle Sound (M)" aria-label="Toggle Audio">
+                    <span class="icon" id="sound-icon">SND</span>
+                </button>
+                <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Open Settings">
+                    <span class="icon">CFG</span>
+                </button>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <section id="hero-screen" class="view-screen active">
+                <div class="hero-container">
+                    <div class="hero-badge glass-panel">[PRO] Next-Gen Cognitive Fitness Platform</div>
+                    <h1 class="hero-title">Train Your Brain.<br><span class="gradient-text">Improve Your Mind.</span></h1>
+                    <p class="hero-subtitle">Elevate memory, focus, processing speed, and mental agility through scientific mini-games and real-time neuro-analytics.</p>
+                    
+                    <div class="hero-actions">
+                        <button class="btn-primary btn-hero-glow" id="btn-hero-start">
+                            <span>START TRAINING</span>
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        </button>
+                        <button class="btn-secondary" id="btn-hero-dash">View Dashboard</button>
+                    </div>
+                </div>
+
+                <div class="features-bar grid-3">
+                    <div class="feature-card glass-card">
+                        <div class="feat-icon">[01]</div>
+                        <h3>6 Cognitive Games</h3>
+                        <p>Memory, speed, mental arithmetic, attention, and agility challenges.</p>
+                    </div>
+                    <div class="feature-card glass-card">
+                        <div class="feat-icon">[02]</div>
+                        <h3>Adaptive Progression</h3>
+                        <p>5 dynamic difficulty levels scaling from Easy to Impossible.</p>
+                    </div>
+                    <div class="feature-card glass-card">
+                        <div class="feat-icon">[03]</div>
+                        <h3>Deep Neuro-Stats</h3>
+                        <p>Track accuracy, daily streaks, XP milestones, and performance charts.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="dashboard-screen" class="view-screen">
+                <div class="dashboard-header glass-card">
+                    <div class="user-profile-summary">
+                        <div class="avatar-glow">
+                            <span id="dash-avatar">SYS</span>
+                        </div>
+                        <div class="user-info">
+                            <h2 id="dash-username">Player</h2>
+                            <div class="user-rank-badge" id="dash-rank-title">Novice Thinker</div>
+                        </div>
+                    </div>
+                    
+                    <div class="daily-challenge-box glass-panel" id="daily-challenge-card">
+                        <div class="dc-header">
+                            <span class="dc-tag">DAILY TASK</span>
+                            <span class="dc-status" id="dc-status">Active</span>
+                        </div>
+                        <h4 id="dc-title">Loading Challenge...</h4>
+                        <p id="dc-desc">Complete today's task for bonus XP & coins!</p>
+                        <button class="btn-sm btn-accent" id="btn-play-daily">Play Now (+150 XP)</button>
+                    </div>
+                </div>
+
+                <div class="stats-overview-grid grid-4">
+                    <div class="stat-card glass-card">
+                        <div class="stat-head">
+                            <span>Current Level</span>
+                            <span class="stat-icon font-icon">LVL</span>
+                        </div>
+                        <div class="stat-val" id="dash-level">1</div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="xp-progress-fill" style="width: 0%;"></div>
+                        </div>
+                        <div class="progress-sub"><span id="dash-xp-curr">0</span> / <span id="dash-xp-next">100</span> XP</div>
+                    </div>
+
+                    <div class="stat-card glass-card">
+                        <div class="stat-head">
+                            <span>Brain Score</span>
+                            <span class="stat-icon">PTS</span>
+                        </div>
+                        <div class="stat-val" id="dash-score">0</div>
+                        <div class="stat-sub">Best: <span id="dash-best-score">0</span></div>
+                    </div>
+
+                    <div class="stat-card glass-card">
+                        <div class="stat-head">
+                            <span>Overall Accuracy</span>
+                            <span class="stat-icon">ACC</span>
+                        </div>
+                        <div class="stat-val"><span id="dash-accuracy">100</span>%</div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill accent-green" id="acc-progress-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card glass-card">
+                        <div class="stat-head">
+                            <span>Daily Streak</span>
+                            <span class="stat-icon">STRK</span>
+                        </div>
+                        <div class="stat-val"><span id="dash-streak">0</span> Days</div>
+                        <div class="stat-sub">Keep playing daily!</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-details-row grid-2">
+                    <div class="dash-panel glass-card">
+                        <h3>Quick Stats Overview</h3>
+                        <ul class="quick-list">
+                            <li><span>Games Played:</span> <strong id="dash-total-games">0</strong></li>
+                            <li><span>Time Trained:</span> <strong id="dash-time-played">0m</strong></li>
+                            <li><span>Coins Collected:</span> <strong id="dash-coins-total">0</strong></li>
+                            <li><span>Achievements Unlocked:</span> <strong id="dash-achieve-count">0 / 8</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="dash-panel glass-card">
+                        <h3>Active Boosters & Theme</h3>
+                        <div class="theme-quick-select">
+                            <p>Active Theme: <strong id="current-theme-name" class="gradient-text">Cyber Dark</strong></p>
+                            <div class="theme-dots" id="dash-theme-dots">
+                                <span class="dot cyber active" data-theme-set="cyber" title="Cyber Dark"></span>
+                                <span class="dot light" data-theme-set="light" title="Light Frost"></span>
+                                <span class="dot cyberpunk" data-theme-set="cyberpunk" title="Cyberpunk"></span>
+                                <span class="dot space" data-theme-set="space" title="Space"></span>
+                                <span class="dot ocean" data-theme-set="ocean" title="Ocean"></span>
+                                <span class="dot neon" data-theme-set="neon" title="Neon"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="games-screen" class="view-screen">
+                <div class="section-header">
+                    <h2>Select Training Mode</h2>
+                    <p>Choose a cognitive domain to challenge your brain architecture.</p>
+                    
+                    <div class="difficulty-bar glass-panel">
+                        <span class="diff-label">Difficulty:</span>
+                        <div class="diff-options" id="diff-selector">
+                            <button class="diff-btn active" data-diff="easy">Easy</button>
+                            <button class="diff-btn" data-diff="medium">Medium</button>
+                            <button class="diff-btn" data-diff="hard">Hard</button>
+                            <button class="diff-btn" data-diff="expert">Expert</button>
+                            <button class="diff-btn danger" data-diff="impossible">Impossible</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="games-grid grid-3">
+                    <div class="game-card glass-card" data-game="memory">
+                        <div class="game-card-icon">[GRID]</div>
+                        <h3>Memory Grid</h3>
+                        <p>Flip and match pairs of hidden cards. Tests working visual memory and spatial recognition.</p>
+                        <div class="game-card-meta">
+                            <span>Domain: Memory</span>
+                            <span>Multiplier: <strong class="diff-mult-val">1.0x</strong></span>
+                        </div>
+                        <button class="btn-primary btn-play-game">PLAY GAME</button>
+                    </div>
+
+                    <div class="game-card glass-card" data-game="number">
+                        <div class="game-card-icon">[NUM]</div>
+                        <h3>Number Memory</h3>
+                        <p>Memorize numbers shown for seconds and recall the exact sequence. Expands short-term memory capacity.</p>
+                        <div class="game-card-meta">
+                            <span>Domain: Recall</span>
+                            <span>Multiplier: <strong class="diff-mult-val">1.0x</strong></span>
+                        </div>
+                        <button class="btn-primary btn-play-game">PLAY GAME</button>
+                    </div>
+
+                    <div class="game-card glass-card" data-game="color">
+                        <div class="game-card-icon">[CLR]</div>
+                        <h3>Color Challenge</h3>
+                        <p>The Stroop test! Click the color of the text, ignoring what the word spells out. Enhances cognitive control.</p>
+                        <div class="game-card-meta">
+                            <span>Domain: Focus</span>
+                            <span>Multiplier: <strong class="diff-mult-val">1.0x</strong></span>
+                        </div>
+                        <button class="btn-primary btn-play-game">PLAY GAME</button>
+                    </div>
+
+                    <div class="game-card glass-card" data-game="math">
+                        <div class="game-card-icon">[MATH]</div>
+                        <h3>Math Challenge</h3>
+                        <p>Solve rapid arithmetic equations before time runs out. Sharpens quantitative analysis and processing speed.</p>
+                        <div class="game-card-meta">
+                            <span>Domain: Speed</span>
+                            <span>Multiplier: <strong class="diff-mult-val">1.0x</strong></span>
+                        </div>
+                        <button class="btn-primary btn-play-game">PLAY GAME</button>
+                    </div>
+
+                    <div class="game-card glass-card" data-game="pattern">
+                        <div class="game-card-icon">[PAT]</div>
+                        <h3>Pattern Memory</h3>
+                        <p>Watch a flashing sequence of blocks and repeat it step by step. Builds sequential pattern recognition.</p>
+                        <div class="game-card-meta">
+                            <span>Domain: Sequence</span>
+                            <span>Multiplier: <strong class="diff-mult-val">1.0x</strong></span>
+                        </div>
+                        <button class="btn-primary btn-play-game">PLAY GAME</button>
+                    </div>
+
+                    <div class="game-card glass-card" data-game="reaction">
+                        <div class="game-card-icon">[RFX]</div>
+                        <h3>Reaction Test</h3>
+                        <p>Wait for the neural screen to flash green and click instantly. Measures reflex latency in milliseconds.</p>
+                        <div class="game-card-meta">
+                            <span>Domain: Reflex</span>
+                            <span>Multiplier: <strong class="diff-mult-val">1.0x</strong></span>
+                        </div>
+                        <button class="btn-primary btn-play-game">PLAY GAME</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="arena-screen" class="view-screen">
+                <div class="arena-header glass-card">
+                    <button class="btn-secondary btn-sm" id="btn-quit-game">← Exit Game</button>
+                    <div class="arena-title-box">
+                        <h2 id="arena-game-title">Game Title</h2>
+                        <span id="arena-diff-badge" class="badge">EASY</span>
+                        <span id="arena-level-badge" class="badge" style="background: var(--accent-purple); color: #fff;">LVL 1</span>
+                    </div>
+                    <div class="arena-stats">
+                        <div class="arena-stat-box">
+                            <span class="label">Score</span>
+                            <span class="val" id="arena-score">0</span>
+                        </div>
+                        <div class="arena-stat-box">
+                            <span class="label">Time</span>
+                            <span class="val" id="arena-timer">00:00</span>
+                        </div>
+                        <button class="icon-btn" id="btn-pause-game" title="Pause Game (Esc)">PAUSE</button>
+                    </div>
+                </div>
+
+                <div class="arena-stage-container glass-card" id="arena-stage">
+                </div>
+            </section>
+
+            <section id="stats-screen" class="view-screen">
+                <div class="section-header">
+                    <h2>Cognitive Analytics & Progression</h2>
+                    <p>Visual breakdown of your training milestones, accuracy curves, and daily activity logs.</p>
+                </div>
+
+                <div class="charts-grid grid-2">
+                    <div class="chart-card glass-card">
+                        <h3>Daily Activity & XP Growth</h3>
+                        <div class="canvas-chart-box">
+                            <canvas id="chart-xp-growth"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card glass-card">
+                        <h3>Domain Performance Accuracy</h3>
+                        <div class="canvas-chart-box">
+                            <canvas id="chart-accuracy"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-section glass-card margin-top">
+                    <h3>Recent Gameplay History</h3>
+                    <div class="table-responsive">
+                        <table class="data-table" id="table-history">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Game Mode</th>
+                                    <th>Difficulty</th>
+                                    <th>Score</th>
+                                    <th>Accuracy</th>
+                                    <th>XP Earned</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-rows">
+                                <tr><td colspan="6" class="text-center">No games played yet. Start training!</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="leaderboard-screen" class="view-screen">
+                <div class="section-header">
+                    <h2>Global Ranks & Top Scores</h2>
+                    <p>Compare your neuro-scores against top performance benchmarks.</p>
+                </div>
+
+                <div class="leaderboard-container glass-card">
+                    <div class="leaderboard-table-box">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Player</th>
+                                    <th>Level</th>
+                                    <th>Best Score</th>
+                                    <th>Accuracy</th>
+                                    <th>Trophies</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboard-rows">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="achievements-screen" class="view-screen">
+                <div class="section-header">
+                    <h2>Badges & Milestones</h2>
+                    <p>Unlock achievements to earn bonus coins, trophies, and profile status.</p>
+                </div>
+
+                <div class="achievements-grid grid-3" id="achievements-list">
+                </div>
+            </section>
+
+            <section id="settings-screen" class="view-screen">
+                <div class="section-header">
+                    <h2>Platform Settings</h2>
+                    <p>Customize your training experience, preferences, and account controls.</p>
+                </div>
+
+                <div class="settings-grid grid-2">
+                    <div class="settings-card glass-card">
+                        <h3>Audio & Visuals</h3>
+                        <div class="setting-row">
+                            <label for="set-sound">Sound Effects (SFX)</label>
+                            <input type="checkbox" id="set-sound" class="toggle-switch" checked>
+                        </div>
+                        <div class="setting-row">
+                            <label for="set-anim-speed">Animation Speed</label>
+                            <select id="set-anim-speed" class="select-input">
+                                <option value="normal">Normal (60 FPS)</option>
+                                <option value="fast">Fast / Reduced Motion</option>
+                            </select>
+                        </div>
+                        <div class="setting-row">
+                            <label for="set-theme">Active Color Palette</label>
+                            <select id="set-theme" class="select-input">
+                                <option value="cyber">Cyber Dark (Default)</option>
+                                <option value="light">Light Frost</option>
+                                <option value="cyberpunk">Cyberpunk Neon</option>
+                                <option value="space">Deep Space</option>
+                                <option value="ocean">Teal Ocean</option>
+                                <option value="neon">Vaporwave Neon</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-card glass-card">
+                        <h3>Profile & Data Control</h3>
+                        <div class="setting-row">
+                            <label for="set-username">Username</label>
+                            <div class="input-group">
+                                <input type="text" id="set-username" class="text-input" placeholder="Enter name">
+                                <button class="btn-sm btn-accent" id="btn-save-username">Save</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <label>Default Game Difficulty</label>
+                            <select id="set-default-diff" class="select-input">
+                                <option value="easy">Easy</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="hard">Hard</option>
+                                <option value="expert">Expert</option>
+                            </select>
+                        </div>
+                        <div class="setting-row danger-zone">
+                            <div>
+                                <h4>Reset All Progress</h4>
+                                <p class="sub-text">Clears all levels, high scores, coins, and local storage data.</p>
+                            </div>
+                            <button class="btn-danger btn-sm" id="btn-reset-data">Reset Progress</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="main-footer glass-card">
+            <p>&copy; 2026 BrainX Systems. Designed for peak cognitive performance.</p>
+            <div class="footer-shortcuts">
+                <span>Shortcuts: <kbd>M</kbd> Mute | <kbd>F</kbd> Fullscreen | <kbd>ESC</kbd> Pause | <kbd>SPACE</kbd> Reaction Tap | <kbd>H</kbd><kbd>D</kbd><kbd>G</kbd> Nav</span>
+            </div>
+        </footer>
+    </div>
+
+    <div id="game-modal" class="modal-overlay">
+        <div class="modal-card glass-card animated-modal" id="modal-card-content">
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
