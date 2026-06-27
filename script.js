@@ -1036,12 +1036,18 @@ class UIController {
             }
         });
 
+        document.addEventListener('contextmenu', (e) => e.preventDefault());
+
         window.addEventListener('keydown', (e) => {
+            const key = e.key.toLowerCase();
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) || (e.ctrlKey && (key === 'u' || key === 's'))) {
+                e.preventDefault();
+                return false;
+            }
+
             if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
                 return;
             }
-
-            const key = e.key.toLowerCase();
 
             if (key === 'm') {
                 e.preventDefault();
